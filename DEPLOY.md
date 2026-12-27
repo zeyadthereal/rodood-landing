@@ -1,14 +1,28 @@
-# Putting rodood.ai live on Cloudflare
+# Putting rodood.ai live
 
-The site is plain files served by Cloudflare static assets. There is no server code, database or secret key. Nothing has been deployed yet.
+The site is plain files. There is no server code, database or secret key.
 
-You need Node 22.12 or newer, and a Cloudflare account that manages the domain.
+**rodood.ai is on Vercel today**, connected to the `zeyadthereal/rodood-landing` repository. `main` goes to www.rodood.ai. Other branches get a private preview.
+
+## Vercel
+
+1. Fill in the WhatsApp number in `src/settings.ts`.
+2. Put the approved Privacy and Terms text in `src/legal.ts` and set `draft: false`.
+3. Run `npm run build:preview`. If it changes `vercel.json`, commit that file too. It holds the security headers.
+4. Push to `main`. If anything is missing, the build stops and the site that is already live stays up.
+5. Open www.rodood.ai in both languages on a phone and tap "Book a demo".
+
+**To undo:** in Vercel, open Deployments, pick the previous one and choose Instant Rollback.
+
+# Cloudflare instead
+
+Only needed if you move the site away from Vercel. The settings are in `wrangler.jsonc`.
 
 ## 1. Fill in what is missing
 
 | File | What to fill in |
 |---|---|
-| `src/settings.ts` | WhatsApp number (digits only, with country code), contact email, site address (`https://`, no slash at the end) |
+| `src/settings.ts` | WhatsApp number (digits only, with country code) |
 | `src/legal.ts` | The approved Privacy and Terms text in both languages, then `draft: false` for each |
 
 ## 2. Build

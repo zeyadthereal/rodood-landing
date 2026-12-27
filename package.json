@@ -23,9 +23,10 @@
     "build": "astro check && astro build",
     "build:preview": "PREVIEW=1 astro build",
     "preview": "PREVIEW=1 astro preview",
-    "test": "node tests/check.mjs"
+    "test": "node tests/check.mjs",
+    "build:vercel": "if [ \"$VERCEL_ENV\" = production ]; then npm run build; else npm run build:preview && rm -rf dist && mv dist-preview dist; fi"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": "24.x"
   }
 }

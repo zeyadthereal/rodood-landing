@@ -53,6 +53,21 @@ export default function launchGate(settings, legal) {
           '', '/_astro/*', '  Cache-Control: public, max-age=31536000, immutable', '',
         ];
         await writeFile(join(root, '_headers'), lines.join('\n'));
+        // Vercel reads its headers from vercel.json before the build starts, so that file has to match already.
+        const file = new URL('../vercel.json', import.meta.url);
+        const before = await readFile(file, 'utf8');
+        const config = JSON.parse(before);
+        const pairs = lines.slice(1, lines.indexOf('')).filter((l) => !/X-Robots-Tag|Strict-Transport/.test(l)).map((l) => l.trim().match(/^([^:]+): (.*)$/)).map(([, key, value]) => ({ key, value }));
+        config.headers = [
+          { source: '/(.*)', headers: [...pairs, { key: 'Strict-Transport-Security', value: 'max-age=31536000' }] },
+          { source: '/_astro/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+        ];
+        const after = JSON.stringify(config, null, 2) + '\n';
+        if (after !== before) {
+          if (process.env.VERCEL) throw new Error('vercel.json is out of date. Run "npm run build:preview" on your computer and commit vercel.json.');
+          await writeFile(file, after);
+          logger.info('Updated the headers in vercel.json. Commit it.');
+        }
         const longest = Math.max(...lines.map((l) => l.length));
         if (longest > 2000) throw new Error(`_headers has a ${longest}-character line; Cloudflare allows 2000`);
         logger.info(`Wrote _headers (${scripts.size} script and ${styles.size} style hashes)`);

@@ -7,8 +7,11 @@ export const settings = {
   whatsapp: '[WHATSAPP_NUMBER]',
 
   /** Opens from "Contact us" in the footer. */
-  contactEmail: '[CONTACT_EMAIL]',
+  contactEmail: 'hello@rodood.ai',
 
   /** Full site address with https:// and no slash at the end. */
-  siteUrl: '[SITE_URL]',
+  siteUrl: 'https://www.rodood.ai',
+
+  /** Proves to Meta that you own the domain. Carried over from the previous site. */
+  metaVerification: 'x3qndhifuxse1owal31urbp8iucux2',
 };

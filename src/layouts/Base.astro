@@ -6,6 +6,7 @@ import arabicMedium from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-a
 import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import { copy, type Lang } from '../copy';
 import { isPreview, path, url } from '../lib/site';
+import { settings } from '../settings';
 interface Props { lang: Lang; page?: string; title: string; description: string; motion?: boolean }
 const { lang, page = '', title, description, motion = false } = Astro.props;
 const t = copy[lang];
@@ -19,6 +20,7 @@ const preload = lang === 'ar' ? [arabicBold, arabicMedium, manrope] : [manrope];
     <title>{title}</title>
     <meta name="description" content={description} />
     {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    {settings.metaVerification && <meta name="facebook-domain-verification" content={settings.metaVerification} />}
     <meta name="theme-color" content="#0B0D0C" />
     {preload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     {motion && (
