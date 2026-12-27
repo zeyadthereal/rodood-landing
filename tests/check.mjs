@@ -115,7 +115,7 @@ async function behaviour(name, browser, lang) {
 }
 
 async function access(browser, lang) {
-  for (const [url, opts] of [[pages[lang], { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }], [pages[lang], { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }], [`${pages[lang]}privacy/`, {}]]) {
+  for (const [url, opts] of [[pages[lang], { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }], [pages[lang], { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }], ['/404.html', {}]]) {
     const { ctx, page } = await open(browser, url, opts); await scrollAll(page);
     const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
     ok(!res.violations.length, `axe ${lang} ${url} ${opts.viewport?.width ?? ''}`, res.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target + ' ' + (n.any[0]?.message ?? '')).slice(0, 3).join(' ; ')}`).join('\n     ')); await ctx.close();

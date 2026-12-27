@@ -1,0 +1,6 @@
+---
+import Legal from '../components/Legal.astro';
+import { publishedLegal, type LegalPage } from '../legal';
+export const getStaticPaths = () => publishedLegal.map((page) => ({ params: { legal: page } }));
+---
+<Legal lang="ar" page={Astro.params.legal as LegalPage} />

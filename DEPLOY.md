@@ -6,11 +6,10 @@ The site is plain files. There is no server code, database or secret key.
 
 ## Vercel
 
-1. Fill in the WhatsApp number in `src/settings.ts`.
-2. Put the approved Privacy and Terms text in `src/legal.ts` and set `draft: false`.
-3. Run `npm run build:preview`. If it changes `vercel.json`, commit that file too. It holds the security headers.
-4. Push to `main`. If anything is missing, the build stops and the site that is already live stays up.
-5. Open www.rodood.ai in both languages on a phone and tap "Book a demo".
+1. When the Privacy and Terms text is approved, put it in `src/legal.ts` and set `published: true` and `draft: false`. Until then both pages are switched off.
+2. Run `npm run build:preview`. If it changes `vercel.json`, commit that file too. It holds the security headers.
+3. Push to `main`. If anything is missing, the build stops and the site that is already live stays up.
+4. Open www.rodood.ai in both languages on a phone and tap "Book a demo".
 
 **To undo:** in Vercel, open Deployments, pick the previous one and choose Instant Rollback.
 
@@ -23,7 +22,7 @@ Only needed if you move the site away from Vercel. The settings are in `wrangler
 | File | What to fill in |
 |---|---|
 | `src/settings.ts` | WhatsApp number (digits only, with country code) |
-| `src/legal.ts` | The approved Privacy and Terms text in both languages, then `draft: false` for each |
+| `src/legal.ts` | The approved Privacy and Terms text in both languages, then `published: true` and `draft: false` for each |
 
 ## 2. Build
 

@@ -1,4 +1,5 @@
 import { settings } from '../settings';
+import { publishedLegal } from '../legal';
 import { copy, type Lang } from '../copy';
 
 export const isPreview = process.env.PREVIEW === '1';
@@ -11,4 +12,4 @@ export const chatUrl = `https://wa.me/${digits}`;
 export const bookUrl = (lang: Lang) => {
   return `https://wa.me/${digits}?text=${encodeURIComponent(copy[lang].bookMessage)}`;
 };
-export const pages = ['', 'privacy', 'terms'];
+export const pages = ['', ...publishedLegal];

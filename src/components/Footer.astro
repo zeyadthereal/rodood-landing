@@ -1,5 +1,6 @@
 ---
 import { copy, type Lang } from '../copy';
+import { publishedLegal } from '../legal';
 import { chatUrl, path } from '../lib/site';
 const { lang } = Astro.props as { lang: Lang };
 const t = copy[lang];
@@ -8,8 +9,7 @@ const t = copy[lang];
   <div class="inner">
     <nav aria-label={t.footerNav}>
       <a href={chatUrl}>{t.contact}</a>
-      <a href={path(lang, 'privacy')}>{t.privacy}</a>
-      <a href={path(lang, 'terms')}>{t.terms}</a>
+      {publishedLegal.map((page) => <a href={path(lang, page)}>{t[page]}</a>)}
     </nav>
   </div>
 </footer>
