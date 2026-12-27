@@ -3,11 +3,9 @@
  * Anything still in [BRACKETS] stops the final build.
  */
 export const settings = {
+  /** Used by "Book a demo" and "Contact us". */
   /** WhatsApp number with country code, digits only. Example shape: 201XXXXXXXXX */
   whatsapp: '[WHATSAPP_NUMBER]',
-
-  /** Opens from "Contact us" in the footer. */
-  contactEmail: 'hello@rodood.ai',
 
   /** Full site address with https:// and no slash at the end. */
   siteUrl: 'https://www.rodood.ai',

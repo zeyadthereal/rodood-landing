@@ -10,7 +10,6 @@ const preview = process.env.PREVIEW === '1';
 export function problems(settings, legal) {
   const out = [];
   if (!/^[1-9]\d{9,14}$/.test(settings.whatsapp)) out.push('src/settings.ts: whatsapp needs a real number, digits only, with country code');
-  if (!/^[^\s@[\]]+@[^\s@[\]]+\.[a-z]{2,}$/i.test(settings.contactEmail) || /@example\./.test(settings.contactEmail)) out.push('src/settings.ts: contactEmail is not filled in');
   if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(settings.siteUrl) || /example\.|\.invalid$/.test(settings.siteUrl)) out.push('src/settings.ts: siteUrl needs the real https address, with no slash at the end');
   for (const [name, page] of Object.entries(legal)) if (page.draft) out.push(`src/legal.ts: the ${name} page is still a draft`);
   return out;

@@ -1,18 +1,15 @@
 ---
 import { copy, type Lang } from '../copy';
-import { settings } from '../settings';
-import { path } from '../lib/site';
-import Rich from './Rich.astro';
+import { chatUrl, path } from '../lib/site';
 const { lang } = Astro.props as { lang: Lang };
 const t = copy[lang];
 ---
 <footer class="footer">
   <div class="inner">
     <nav aria-label={t.footerNav}>
-      <a href={`mailto:${settings.contactEmail}`}>{t.contact}</a>
+      <a href={chatUrl}>{t.contact}</a>
       <a href={path(lang, 'privacy')}>{t.privacy}</a>
       <a href={path(lang, 'terms')}>{t.terms}</a>
     </nav>
-    <p><Rich text={t.legal} /></p>
   </div>
 </footer>
