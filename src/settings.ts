@@ -4,7 +4,7 @@
  */
 export const settings = {
   /** For "Book a demo" and "Contact us". With country code, digits only. Example shape: 201XXXXXXXXX */
-  whatsapp: '[WHATSAPP_NUMBER]',
+  whatsapp: '201118044650',
 
   /** Full site address with https:// and no slash at the end. */
   siteUrl: 'https://www.rodood.ai',
