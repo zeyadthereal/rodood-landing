@@ -1,5 +1,6 @@
 ---
 import { copy, type Lang } from '../copy';
+import Device from './Device.astro';
 import Rich from './Rich.astro';
 import Say from './Say.astro';
 const { lang } = Astro.props as { lang: Lang };
@@ -11,9 +12,11 @@ const t = copy[lang];
       <h2>{t.tryTitle}</h2>
       <p class="sample">{t.tryLabel}</p>
     </div>
-    <div class="chat" data-chat>
+    <div class="chat-crop">
+    <Device kind="phone" id="chat" class="chat" data-chat>
+      <i class="chat-halt" data-halt></i>
+      <div class="chat-top" aria-hidden="true"><i></i><i></i></div>
       <div class="chat-screen">
-        <i class="chat-halt" data-halt></i>
         {t.tryIt.map(({ q, a }, i) => (
           <div class:list={['exchange', !a && 'exchange-coach', i === 0 && 'is-on']} data-exchange={i}>
             <div class="asked" data-asked><p class="bubble bubble-in"><Say text={q} /></p>{!a && <span class="tag" data-tag dir={t.dir}>{t.toCoach}</span>}</div>
@@ -32,6 +35,8 @@ const t = copy[lang];
           </div>
         ))}
       </div>
+      <div class="chat-write" aria-hidden="true"><i></i></div>
+    </Device>
     </div>
     <div class="questions-pick">
       {t.tryIt.map(({ q, a }, i) => (

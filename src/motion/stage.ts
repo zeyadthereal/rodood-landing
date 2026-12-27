@@ -19,7 +19,7 @@ export function stageParts(root: HTMLElement) {
     dms: $('[data-dm]') as HTMLElement[],
     rows,
     counts,
-    screen: $('.phone-screen')[0] as HTMLElement,
+    screen: $('.device-screen')[0] as HTMLElement,
   };
 }
 export type Parts = ReturnType<typeof stageParts>;
@@ -55,7 +55,7 @@ export function resolve(tl: gsap.core.Timeline, p: Parts, dm: HTMLElement, row: 
   const to = p.rows[row];
   // Positions inside the scene, so the desktop scale does not matter.
   const x = p.phone.offsetLeft + p.phone.offsetWidth / 2 - (dm.offsetLeft + answer.offsetWidth / 2);
-  const y = p.phone.offsetTop + p.screen.offsetTop + to.row.offsetTop - p.screen.offsetTop + to.row.offsetHeight / 2 - (dm.offsetTop + dm.offsetHeight / 2);
+  const y = p.phone.offsetTop + p.screen.offsetTop + to.row.offsetTop + to.row.offsetHeight / 2 - (dm.offsetTop + dm.offsetHeight / 2);
   tl.set(dm, { transformOrigin: `${answer.offsetWidth / 2}px 50%` }, at);
   tl.to(ask, { opacity: 0, duration: 0.1, ease: 'none' }, at);
   tl.to(answer, { opacity: 1, duration: 0.1, ease: 'none' }, at);

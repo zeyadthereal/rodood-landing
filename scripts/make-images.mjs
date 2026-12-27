@@ -22,10 +22,10 @@ for (const lang of ['ar', 'en']) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce', bypassCSP: true });
   await page.goto(`${site.url}${lang === 'en' ? '/en/' : '/'}`);
   await page.addStyleTag({ content: `
-    .hero{height:630px!important;padding:0!important} .hero .inner{padding:0 60px!important}
+    .hero{height:630px!important;min-height:0!important;padding:0!important} .hero .inner{padding:0 60px!important}
     .topbar{padding:34px 60px!important} .chip,.wide-only,.hero .lead,.buttons,.sticky-book{display:none!important}
     h1{font-size:${lang === 'ar' ? 74 : 58}px!important} .hero-text{width:${lang === 'ar' ? 600 : 610}px!important;padding-top:50px}
-    .stage-hero{transform:scale(1.3)!important;${lang === 'ar' ? 'left' : 'right'}:40px!important}` });
+    .stage-hero{transform:scale(1.3)!important;${lang === 'ar' ? 'left' : 'right'}:68px!important}` });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `public/share-${lang}.png` }); await page.close();
 }

@@ -28,10 +28,15 @@ async function layout(name, browser, lang, width, height) {
   ok(box && box.y + box.height <= height, `${id} main button on first screen`, JSON.stringify(box));
   ok(await cta.evaluate((e) => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), `${id} main button clickable at once`);
   ok(await page.locator('h1').evaluate((e) => getComputedStyle(e).opacity === '1'), `${id} headline visible at once`);
+  const bar = await page.evaluate(() => ({ hero: document.querySelector('.hero').getBoundingClientRect().height, cut: [...document.querySelectorAll('.plates rect')].filter((e) => { const b = e.getBoundingClientRect(); return b.left < -1 || b.right > innerWidth + 1; }).length, order: [...document.querySelectorAll('.plates')].every((s) => { const h = [...s.querySelectorAll('rect')].slice(1).map((e) => +e.getAttribute('height')); return h[0] < h[1] && h[1] < h[2]; }) }));
+  ok(bar.hero >= height - 1, `${id} hero fills the screen`, bar.hero); ok(!bar.cut && bar.order, `${id} all weights in view, heaviest inside`, JSON.stringify(bar));
   await scrollAll(page);
+  for (const img of await page.locator('img').all()) await img.scrollIntoViewIfNeeded();
+  // Lazy images may still be arriving. A broken one never gets a size, so it still fails below.
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth), null, { timeout: 5000 }).catch(() => {});
   const r = await page.evaluate(() => {
     const small = [...document.querySelectorAll('a, button, summary')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && !e.matches('.skip') && (b.height < 43.9 || b.width < 43.9); }).map((e) => e.textContent.trim().slice(0, 20));
-    const spill = [...document.querySelectorAll('h1,h2,h3,p,li,summary,.cta,.pick,.pan,.locker span')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && (b.left < -1 || b.right > innerWidth + 1) && !e.closest('.stage'); }).map((e) => e.textContent.trim().slice(0, 24));
+    const spill = [...document.querySelectorAll('h1,h2,h3,p,li,summary,.cta,.pick,.pan')].filter((e) => { const b = e.getBoundingClientRect(); return b.width && (b.left < -1 || b.right > innerWidth + 1) && !e.closest('.stage'); }).map((e) => e.textContent.trim().slice(0, 24));
     const clipped = [...document.querySelectorAll('.cta,.pick,.tally,.tape,.pan,.bubble')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.className);
     return { over: document.documentElement.scrollWidth - innerWidth, small, spill, clipped, broken: [...document.images].filter((i) => !i.complete || !i.naturalWidth).length };
   });
@@ -110,7 +115,7 @@ await Promise.all(Object.entries(engines).filter(([n]) => !only || n === only).m
   const browser = await engine.launch();
   for (const lang of onlyLang ? [onlyLang] : ["ar", "en"]) {
     // 320 is 200% zoom on a 640px window, 720 is 200% zoom at 1440. 360x560 and 390x664 are Instagram's own browser.
-    await Promise.all([[320, 640], [360, 560], [390, 664], [720, 450], [768, 1024], [1024, 768], [1440, 900]].map(([w, h]) => layout(name, browser, lang, w, h).catch((e) => ok(false, `${name} ${lang} ${w} crashed`, e.message.split('\n')[0]))));
+    await Promise.all([[320, 640], [360, 560], [390, 664], [720, 450], [768, 1024], [900, 700], [1024, 768], [1440, 900]].map(([w, h]) => layout(name, browser, lang, w, h).catch((e) => ok(false, `${name} ${lang} ${w} crashed`, e.message.split('\n')[0]))));
     await behaviour(name, browser, lang);
     if (name === 'chromium') await access(browser, lang);
   }

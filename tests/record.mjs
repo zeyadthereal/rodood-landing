@@ -23,7 +23,7 @@ await Promise.all(['ar', 'en'].flatMap((lang) => Object.entries(sizes).map(async
   const glide = (sel, at, speed = 620) => page.evaluate(([sel, at, speed]) => new Promise((done) => { const r = document.querySelector(sel).getBoundingClientRect(); const from = scrollY, to = Math.min(scrollY + r.top - innerHeight * at, document.documentElement.scrollHeight - innerHeight), ms = Math.abs(to - from) / speed * 1000, t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / ms); scrollTo(0, from + (to - from) * k); k < 1 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); }), [sel, at, speed]);
   await glide('.scale', .2, 420); await glide('[data-chat]', .12); await page.waitForTimeout(1900);
   await page.evaluate(() => document.querySelector('[data-pick="3"]').click()); await page.waitForTimeout(3000);
-  await glide('.steps .step:last-child', .2, 700); await glide('.sign', .15, 900); await glide('.first', .1, 1300); await glide('.stage-final', .1, 1500); await page.waitForTimeout(3800);
+  await glide('.steps .step:last-child', .2, 700); await glide('.sign', .15, 900); await glide('.screens', .1, 1100); await page.waitForTimeout(700); await glide('.questions', .1, 1300); await glide('.stage-final', .1, 1500); await page.waitForTimeout(3800);
   const video = page.video(); await ctx.close();
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', await video.path(), '-c:v', 'libx264', '-crf', '22', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `delivery/recordings/${name}.mp4`]);
   rmSync(dir, { recursive: true, force: true });

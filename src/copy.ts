@@ -53,9 +53,6 @@ export const copy = {
     screens: 'شاشات من التطبيق ببيانات تجريبية',
     inboxAlt: 'شاشة الرسايل في rodood.ai ببيانات تجريبية',
     needsAlt: 'شاشة محتاجينك في rodood.ai ببيانات تجريبية',
-    firstTitle: 'بنبدأ مع أول 5 كوتشز.',
-    firstText: 'بنجهّزه معاكم خطوة بخطوة، ورأيكم هو اللي بيحدد اللي جاي.',
-    coach: 'كوتش',
     questionsTitle: 'أسئلة لازم تتسأل',
     questions: [
       ['الناس هتعرف إنه AI؟', 'بننصح نقول ده بوضوح، وهو عمره ما بيدّعي إنه الكوتش.'],
@@ -117,9 +114,6 @@ export const copy = {
     screens: 'App screens with sample data',
     inboxAlt: 'The rodood.ai Inbox screen, with sample data',
     needsAlt: 'The rodood.ai Needs you screen, with sample data',
-    firstTitle: 'We’re starting with 5 coaches',
-    firstText: 'We set it up with you, step by step. What you tell us decides what we build next.',
-    coach: 'Coach',
     questionsTitle: 'Fair questions',
     questions: [
       ['Will people know it’s AI?', 'We recommend saying so clearly. It never pretends to be you.'],

@@ -8,7 +8,7 @@ npm run build:preview
 node tests/serve.mjs     # http://127.0.0.1:4400 and /en/
 ```
 
-- `src/settings.ts`: WhatsApp number, price, email, site address
+- `src/settings.ts`: WhatsApp number, email, site address
 - `src/copy.ts`: all wording
 - `src/legal.ts`: Privacy and Terms (drafts)
 - `MOTION.md`: every animation, compared with the design

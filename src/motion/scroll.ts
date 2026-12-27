@@ -59,7 +59,6 @@ export function small(dir: number) {
     .from('[data-tape]', { scale: 1.8, rotation: 10, opacity: 0, duration: 0.22, stagger: 0.11, ease: 'power3.in' }, 0.3);
 
   gsap.from('[data-handset]', { y: 90, duration: 0.6, ease: 'power3.out', scrollTrigger: once(q('[data-handset]'), 'top 88%') });
-  gsap.from('[data-price]', { rotation: 9 * dir, duration: 0.7, ease: 'elastic.out(1.1,0.4)', transformOrigin: dir > 0 ? '6% 50%' : '94% 50%', scrollTrigger: once(q('[data-price]'), 'top 82%') });
 }
 
 /** Runs something while a section is on screen, and stops it when it is not. */

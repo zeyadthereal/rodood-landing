@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import { copy, type Lang } from '../copy';
+import Device from './Device.astro';
 import Rich from './Rich.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = copy[lang];
@@ -22,12 +23,12 @@ const needs = files[`../assets/screens/needs-you-${lang}.png`]?.default;
     </ul>
     <figure>
       <div class="screens">
-        <div class="laptop">
+        <Device kind="tablet" id="inbox" bar="light" class="tablet">
           {inbox ? <Picture src={inbox} alt={t.inboxAlt} formats={['avif', 'webp']} fallbackFormat="png" widths={[480, 720, 1080, 1600, 2160]} sizes="(min-width: 900px) 960px, 92vw" loading="lazy" decoding="async" /> : <p class="missing">[MISSING IMAGE] {t.inboxAlt}</p>}
-        </div>
-        <div class="handset" data-handset>
+        </Device>
+        <Device kind="phone" id="needs" class="handset" data-handset>
           {needs ? <Picture src={needs} alt={t.needsAlt} formats={['avif', 'webp']} fallbackFormat="png" widths={[240, 390, 560, 780]} sizes="(min-width: 900px) 260px, 50vw" loading="lazy" decoding="async" /> : <p class="missing">[MISSING IMAGE] {t.needsAlt}</p>}
-        </div>
+        </Device>
       </div>
       <figcaption>{t.screens}</figcaption>
     </figure>

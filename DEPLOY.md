@@ -8,7 +8,7 @@ You need Node 22.12 or newer, and a Cloudflare account that manages the domain.
 
 | File | What to fill in |
 |---|---|
-| `src/settings.ts` | WhatsApp number (digits only, with country code), price in Arabic and English, contact email, site address (`https://`, no slash at the end) |
+| `src/settings.ts` | WhatsApp number (digits only, with country code), contact email, site address (`https://`, no slash at the end) |
 | `src/legal.ts` | The approved Privacy and Terms text in both languages, then `draft: false` for each |
 
 ## 2. Build

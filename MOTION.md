@@ -48,7 +48,7 @@ Seconds are from the start of each animation. "Final state" is also what appears
 | M10 | Try it: knee question | Tap | Dots start, then freeze and are knocked away. Phone jolts, screen turns yellow, hand slaps up. The question slides across to the coach's side and gets a "To the coach" tag | About 2 s | Yellow screen, question on the coach's side |
 | M11 | Three steps | Scroll-linked | A weight plate rolls down one line through all three steps. Each medal rolls in from the start side as it arrives, and the plate takes that medal's colour | Follows the scroll | Full line, medals upright |
 | M12 | Final | Section in view, once | One last message is answered and drops into the phone, the bar goes up, the label rises | About 3 s | Same as the end of the hero. Everything still |
-| M13 | Small entrances | Section in view, once | Reply bubbles pop from their own sides. Kettlebell hops and its bubble pops. Sign swings on its pins, "To the coach" tapes are slapped on. Phone screenshot slides up. Price tag swings | 0.3 to 0.7 s each | As designed |
+| M13 | Small entrances | Section in view, once | Reply bubbles pop from their own sides. Kettlebell hops and its bubble pops. Sign swings on its pins, "To the coach" tapes are slapped on. Phone screenshot slides up | 0.3 to 0.7 s each | As designed |
 | M14 | Questions: plus sign | Tap | As D16 | 0.25 s | As D16 |
 | M15 | Buttons | Hover, press | As D17, mirrored in Arabic | 0.15 s | Returns |
 | M16 | "Try it" link | Tap | As D18, only from a tap | Browser smooth scroll | Arrives |
@@ -116,3 +116,10 @@ Checked against the code, the browser tests and the screen recordings in `delive
 | M17 | Stop motion | Same | |
 
 Nothing in the build plan is missing.
+
+## Part 5. Changes after the first version
+
+- The "We're starting with 5 coaches" section was removed, and the price tag swing in M13 went with it.
+- The weights now run from smallest outside to biggest inside. The bend (M2) and the lift (M7, M12) are unchanged.
+- The phones are drawn as an iPhone 17 Pro Max and the tablet as an iPad Pro. Messages still land in their own rows, and the "Try it" jolt moves the whole phone.
+- The hero is at least as tall as the screen, and its scene is larger on big screens.
