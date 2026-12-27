@@ -28,8 +28,14 @@ async function layout(name, browser, lang, width, height) {
   ok(box && box.y + box.height <= height, `${id} main button on first screen`, JSON.stringify(box));
   ok(await cta.evaluate((e) => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), `${id} main button clickable at once`);
   ok(await page.locator('h1').evaluate((e) => getComputedStyle(e).opacity === '1'), `${id} headline visible at once`);
-  const bar = await page.evaluate(() => ({ hero: document.querySelector('.hero').getBoundingClientRect().height, cut: [...document.querySelectorAll('.plates rect')].filter((e) => { const b = e.getBoundingClientRect(); return b.left < -1 || b.right > innerWidth + 1; }).length, order: [...document.querySelectorAll('.plates')].every((s) => { const h = [...s.querySelectorAll('rect')].slice(1).map((e) => +e.getAttribute('height')); return h[0] < h[1] && h[1] < h[2]; }) }));
-  ok(bar.hero >= height - 1, `${id} hero fills the screen`, bar.hero); ok(!bar.cut && bar.order, `${id} all weights in view, heaviest inside`, JSON.stringify(bar));
+  // Watch the bar until all six messages are on it, which is when it bends the most.
+  const bar = await page.evaluate(async () => {
+    const rects = [...document.querySelectorAll('.stage-hero .plates rect')]; let cut = 0;
+    for (const end = performance.now() + 3700; performance.now() < end;) { for (const e of rects) { const b = e.getBoundingClientRect(); cut = Math.max(cut, -b.left, b.right - innerWidth); } await new Promise((r) => setTimeout(r, 50)); }
+    const order = [...document.querySelectorAll('.plates')].every((s) => { const h = [...s.querySelectorAll('rect')].slice(1).map((e) => +e.getAttribute('height')); return h[0] < h[1] && h[1] < h[2]; });
+    return { hero: document.querySelector('.hero').getBoundingClientRect().height, cut: Math.round(cut * 10) / 10, order };
+  });
+  ok(bar.hero >= height - 1, `${id} hero fills the screen`, bar.hero); ok(bar.cut <= 1 && bar.order, `${id} all weights in view, heaviest inside`, JSON.stringify(bar));
   await scrollAll(page);
   for (const img of await page.locator('img').all()) await img.scrollIntoViewIfNeeded();
   // Lazy images may still be arriving. A broken one never gets a size, so it still fails below.

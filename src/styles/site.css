@@ -277,7 +277,7 @@ details p { padding-bottom: 20px; font-size: 18px; line-height: 1.7; }
   .buttons :is(.cta, .ghost) { flex: 0 0 auto; min-height: 66px; padding-inline: 34px; font-size: 21px; }
   .stage-box { position: absolute; inset: 0; height: auto; margin: 0; overflow: visible; pointer-events: none; }
   .stage { left: auto; margin: 0; transform-origin: 50% 100%; }
-  [dir='ltr'] .stage-hero { right: calc(var(--edge) + 80px); } [dir='rtl'] .stage-hero { left: calc(var(--edge) + 80px); }
+  [dir='ltr'] .stage-hero { right: calc(var(--edge) + 96px); } [dir='rtl'] .stage-hero { left: calc(var(--edge) + 96px); }
   [dir='ltr'] .stage-final { right: calc(var(--edge) + 31px); } [dir='rtl'] .stage-final { left: calc(var(--edge) + 31px); }
   .stage-hero { transform: scale(var(--grow, 1.3)); } .stage-final { transform: scale(1.48); }
 
@@ -340,9 +340,10 @@ details p { padding-bottom: 20px; font-size: 18px; line-height: 1.7; }
   .try .inner { grid-template-columns: 1fr 400px; gap: 0 48px; }
   .step { gap: 72px; }
 }
-/* The whole bar stays on screen, down to the smallest phones. */
-@media (max-width: 389px) { .stage { transform: scale(.91); transform-origin: 50% 100%; } }
-@media (max-width: 349px) { .stage { transform: scale(.82); } }
+/* The whole bar stays on screen, even fully bent, down to the smallest phones. */
+@media (max-width: 419px) { .stage { transform: scale(.95); transform-origin: 50% 100%; } }
+@media (max-width: 389px) { .stage { transform: scale(.88); } }
+@media (max-width: 349px) { .stage { transform: scale(.78); } }
 /* The hero is as tall as the screen, so its scene grows with it. */
 @media (min-width: 600px) and (max-width: 899px) and (min-height: 960px) { .stage-hero { transform: scale(1.3); transform-origin: 50% 100%; } }
 @media (min-width: 1300px) and (min-height: 740px) { .stage-hero { --grow: 1.5; } }

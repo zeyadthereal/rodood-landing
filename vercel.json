@@ -11,7 +11,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self' 'sha256-4cKcm0NR20sabnq1lfC1ASTF4SU9/R8qf9xzNaTn3G4='; style-src 'self' 'sha256-5BFYf+wABA6j4W6TcXDYONaXz4J0w7+v+pSjtODYXHk='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'none'; script-src 'self' 'sha256-4cKcm0NR20sabnq1lfC1ASTF4SU9/R8qf9xzNaTn3G4='; style-src 'self' 'sha256-l+i1dD/tkzXNK8ol+MMNMuS3NrR5A5muwQxmXudfG88='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",

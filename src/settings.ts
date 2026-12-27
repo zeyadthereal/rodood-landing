@@ -3,8 +3,7 @@
  * Anything still in [BRACKETS] stops the final build.
  */
 export const settings = {
-  /** Used by "Book a demo" and "Contact us". */
-  /** WhatsApp number with country code, digits only. Example shape: 201XXXXXXXXX */
+  /** For "Book a demo" and "Contact us". With country code, digits only. Example shape: 201XXXXXXXXX */
   whatsapp: '[WHATSAPP_NUMBER]',
 
   /** Full site address with https:// and no slash at the end. */
