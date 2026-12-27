@@ -1,0 +1,95 @@
+---
+/** The gym: rack, clock, phone, messages, and two arms holding the bar. Always drawn left to right. */
+import { copy, type Lang } from '../copy';
+import Rich from './Rich.astro';
+import Say from './Say.astro';
+interface Props { lang: Lang; scene: 'hero' | 'final' }
+const { lang, scene } = Astro.props;
+const t = copy[lang];
+const all = t.dms.map(([q, a], i) => ({ q, a, i, coach: i === 5 }));
+const dms = scene === 'hero' ? all : [all[0]];
+const faces = ['#D9CBFF', '#FFD9A8', '#BFE9F5', '#FFE27A', '#FFC9DF', '#E6E8E1'];
+const rack = [130, 880];
+const bells = [0, 55, 110].flatMap((x) => [154, 254].flatMap((y) => [138, 888].map((left) => ({ x: left + x, y }))));
+const dust = [[12, -4, 3.5], [28, -6, 2.5], [43, -3, 4], [59, -5, 3], [22, 29, 2.5], [48, 34, 3]];
+const plates = [{ x: 404, w: 30, h: 176, c: '#C9F66F' }, { x: 434, w: 20, h: 136, c: '#FFE27A' }, { x: 454, w: 13, h: 96, c: '#8A5CF5' }];
+---
+<div class={`stage stage-${scene}`} role="img" aria-label={t.heroAlt} data-stage>
+  <svg class="gym" viewBox="0 0 1200 460" fill="none" aria-hidden="true">
+    <path d="M-900 410H2100V460H-900z" fill="#1F2421" />
+    <path d="M-900 412H2100" stroke="#C9F66F" stroke-width="5" />
+    <path d={rack.map((x) => `M${x - 10} 130V410M${x + 200} 130V410`).join('')} stroke="#171B18" stroke-width="16" />
+    <path d={rack.map((x) => `M${x - 18} 200h226M${x - 18} 300h226`).join('')} stroke="#171B18" stroke-width="12" />
+    <g fill="#1D221E">
+      {bells.map(({ x, y }) => <path d={`M${x} ${y}h14v40h-14zM${x + 50} ${y}h14v40h-14zM${x + 12} ${y + 15}h40v10h-40z`} />)}
+    </g>
+    <g transform="translate(600 50)">
+      <path d="M0 -50V-26" stroke="#39403A" stroke-width="4" />
+      <circle r="25" fill="#F3F4F0" stroke="#39403A" stroke-width="6" />
+      <path d="M0 0V-16M0 0L-6 10" stroke="#0B0D0C" stroke-width="4" stroke-linecap="round" />
+      <circle r="3" fill="#E04444" />
+    </g>
+  </svg>
+
+  <div class="phone" data-phone aria-hidden="true">
+    <div class="phone-screen" dir={t.dir}>
+      <div class="phone-head">
+        <span>{t.messages}</span>
+        <span class="badge"><i class="badge-calm" data-calm></i>{[0, 1, 2, 3, 4, 5, 6].map((n) => <b data-count={n}>{n}</b>)}</span>
+      </div>
+      {faces.map((c, i) => (
+        <div class:list={['row', i === 5 && 'row-coach']}>
+          <i class="row-lit" data-lit></i>
+          <svg class="face" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill={c} /></svg>
+          <span class="bar"><i data-lit></i></span>
+          {i === 5
+            ? <svg class="tick" data-tick viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="4.5" fill="#0B0D0C" /><path d="M3 22c0-6 4-9 9-9s9 3 9 9z" fill="#0B0D0C" /></svg>
+            : <svg class="tick" data-tick viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.5 5.5L20 7" stroke="#486309" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /></svg>}
+        </div>
+      ))}
+      <div class="tally" data-tally>{t.tally.split(' · ').map((part, i) => <span><Rich text={part} />{i === 0 && ' ·'}</span>)}</div>
+    </div>
+  </div>
+
+  <div class="dms" aria-hidden="true">
+    {dms.map(({ q, a, i, coach }) => (
+      <div class={`dm dm-${i + 1}`} data-dm>
+        <span class="dm-face" data-ask><Say text={q} /></span>
+        <span class:list={['dm-face', 'dm-answer', coach && 'dm-coach']} data-answer><Say text={a} /></span>
+      </div>
+    ))}
+  </div>
+
+  <div class="arms" data-arms aria-hidden="true">
+    <svg class="forearms" viewBox="330 240 540 630" fill="none">
+      {[false, true].map((flip) => (
+        <g transform={flip ? 'matrix(-1 0 0 1 1200 0)' : undefined}>
+          <path d="M472 356C455 470 397 620 343 860H463C489 620 515 470 526 356z" fill="#C68A5E" />
+          <path d="M519 372C513 470 475 620 447 860" stroke="#9C6440" stroke-width="7" opacity=".45" />
+          <path d="M465 384H527V414H459z" fill="#C9F66F" />
+          <path d="M463 394H527M461 404H527" stroke="#93BE35" stroke-width="3" />
+        </g>
+      ))}
+      <path d="M495 331H705V345H495z" fill="#C9CEC8" /><path d="M495 335H705" stroke="#fff" stroke-width="3" opacity=".7" />
+    </svg>
+    {['left', 'right'].map((side) => (
+      <svg class={`plates plates-${side}`} data-plates={side} viewBox="360 240 160 200" fill="none">
+        <g transform={side === 'right' ? 'matrix(-1 0 0 1 880 0)' : undefined}>
+          <rect x="372" y="331" width="140" height="14" rx="5" fill="#C9CEC8" />
+          {plates.map((p) => <rect x={p.x} y={338 - p.h / 2} width={p.w} height={p.h} rx={Math.min(9, p.w / 2)} fill={p.c} stroke="#0B0D0C" stroke-width="4" />)}
+        </g>
+      </svg>
+    ))}
+    <svg class="hands" viewBox="455 300 290 80" fill="none">
+      {[false, true].map((flip) => (
+        <g transform={flip ? 'matrix(-1 0 0 1 1200 0)' : undefined}>
+          <rect x="465" y="318" width="68" height="50" rx="20" fill="#C68A5E" />
+          {[475, 491, 507, 523].map((x) => <circle cx={x} cy="321" r="10" fill="#C68A5E" />)}
+          <path d="M483 316V336M499 316V336M515 316V336" stroke="#9C6440" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M531 340q20 8 14 24q-12 10 -28 -4" fill="#C68A5E" stroke="#9C6440" stroke-width="3" stroke-linejoin="round" />
+          {dust.map(([x, y, r]) => <circle cx={465 + x} cy={318 + y} r={r} fill="#F3F4F0" opacity=".75" />)}
+        </g>
+      ))}
+    </svg>
+  </div>
+</div>

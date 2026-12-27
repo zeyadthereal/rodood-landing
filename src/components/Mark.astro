@@ -1,0 +1,8 @@
+---
+interface Props { color?: string }
+const { color = '#C9F66F' } = Astro.props;
+---
+<svg viewBox="46 32 678 816" fill="none" aria-hidden="true">
+  <path d="M103 784V205A117 117 0 0 1 220 88H520A147 147 0 0 1 667 235V369A147 147 0 0 1 520 516H456L517 794L245 543" stroke={color} stroke-width="71" stroke-linecap="round" stroke-linejoin="round" />
+  {[247, 384, 522].map((x) => <circle cx={x} cy="302" r="36" fill={color} />)}
+</svg>

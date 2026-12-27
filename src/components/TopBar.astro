@@ -1,0 +1,21 @@
+---
+import { copy, type Lang } from '../copy';
+import { bookUrl, path } from '../lib/site';
+import Mark from './Mark.astro';
+interface Props { lang: Lang; page?: string; motion?: boolean }
+const { lang, page = '', motion = false } = Astro.props;
+const t = copy[lang];
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+---
+<header class="topbar">
+  <a class="logo" href={path(lang)} translate="no" aria-label="rodood.ai"><span class="logo-lockup" dir="ltr"><Mark /><span>rodood<em>.ai</em></span></span></a>
+  {motion && (
+    <button type="button" class="chip motion-button" data-motion-button>
+      <svg class="when-moving" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16" /></svg>
+      <svg class="when-still" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+      <span class="chip-text when-moving">{t.stop}</span><span class="chip-text when-still">{t.play}</span>
+    </button>
+  )}
+  <a class="chip" href={path(other, page)} hreflang={other} lang={other} aria-label={t.swapLabel}>{t.swap}</a>
+  <a class="cta cta-small wide-only" href={bookUrl(lang)}>{t.bookShort}</a>
+</header>

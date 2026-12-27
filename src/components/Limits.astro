@@ -1,0 +1,14 @@
+---
+import { copy, type Lang } from '../copy';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+---
+<section class="section limits">
+  <div class="inner">
+    <div class="sign" data-sign>
+      <h2>{t.limitsTitle}</h2>
+      <ul>{t.limits.map((x) => <li><span>{x}</span> <span class="tape" data-tape>{t.toCoach}</span></li>)}</ul>
+      <p class="lead">{t.limitsText}</p>
+    </div>
+  </div>
+</section>

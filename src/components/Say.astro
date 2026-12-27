@@ -1,0 +1,8 @@
+---
+/** One chat message in its own language and direction. */
+interface Props { text: string; kind?: string }
+const { text } = Astro.props;
+const arabic = /[\u0600-\u06FF]/.test(text);
+const franco = !arabic && /\b(el|bekam|rokbety|geneh|Akeed)\b/.test(text);
+---
+<bdi dir={arabic ? 'rtl' : 'ltr'} lang={arabic ? 'ar' : franco ? 'ar-Latn' : 'en'}>{text}</bdi>

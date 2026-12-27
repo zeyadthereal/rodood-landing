@@ -1,0 +1,43 @@
+---
+import { copy, type Lang } from '../copy';
+import Rich from './Rich.astro';
+import Say from './Say.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+---
+<section class="section try" id="try" data-try>
+  <div class="inner">
+    <div class="try-head">
+      <h2>{t.tryTitle}</h2>
+      <p class="sample">{t.tryLabel}</p>
+    </div>
+    <div class="chat" data-chat>
+      <div class="chat-screen">
+        <i class="chat-halt" data-halt></i>
+        {t.tryIt.map(({ q, a }, i) => (
+          <div class:list={['exchange', !a && 'exchange-coach', i === 0 && 'is-on']} data-exchange={i}>
+            <div class="asked" data-asked><p class="bubble bubble-in"><Say text={q} /></p>{!a && <span class="tag" data-tag dir={t.dir}>{t.toCoach}</span>}</div>
+            <span class="dots" data-dots aria-hidden="true"><i></i><i></i><i></i></span>
+            {a ? (
+              <div class="replied" data-reply><p class="bubble bubble-out"><Say text={a} /></p><span class="by" dir={t.dir}><Rich text={t.aiReply} /></span></div>
+            ) : (
+              <div class="halted" dir={t.dir} data-reply>
+                <svg data-hand viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                  <path d="M62 200c-4-26-26-44-26-74 0-10 14-12 18-2l10 22V44a11 11 0 0 1 22 0v54V28a11 11 0 0 1 22 0v68V36a11 11 0 0 1 22 0v64V56a11 11 0 0 1 22 0v72c0 34-14 50-18 72z" fill="#C68A5E" stroke="#0B0D0C" stroke-width="6" stroke-linejoin="round" />
+                  <path d="M60 178H140V198H62z" fill="#C9F66F" stroke="#0B0D0C" stroke-width="5" />
+                </svg>
+                <p data-halt-text><strong><Rich text={t.halt[0]} /></strong> <span>{t.halt[1]}</span></p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="questions-pick">
+      {t.tryIt.map(({ q, a }, i) => (
+        <button type="button" class:list={['pick', !a && 'pick-coach']} aria-pressed={i === 0 ? 'true' : 'false'} data-pick={i}><Say text={q} /></button>
+      ))}
+    </div>
+    <p class="sr-only" role="status" data-status></p>
+  </div>
+</section>

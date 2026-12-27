@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import { copy, type Lang } from '../copy';
+import Rich from './Rich.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+// A missing screenshot shows a labelled placeholder instead of breaking the page.
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/screens/*.png', { eager: true });
+const inbox = files[`../assets/screens/inbox-${lang}.png`]?.default;
+const needs = files[`../assets/screens/needs-you-${lang}.png`]?.default;
+---
+<section class="section control">
+  <div class="inner">
+    <h2>{t.controlTitle}</h2>
+    <ul class="points">
+      {t.control.map((x) => (
+        <li>
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B0D0C" /><path d="M8 14.5l4 4 8-9" stroke="#C9F66F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span><Rich text={x} /></span>
+        </li>
+      ))}
+    </ul>
+    <figure>
+      <div class="screens">
+        <div class="laptop">
+          {inbox ? <Picture src={inbox} alt={t.inboxAlt} formats={['avif', 'webp']} fallbackFormat="png" widths={[480, 720, 1080, 1600, 2160]} sizes="(min-width: 900px) 960px, 92vw" loading="lazy" decoding="async" /> : <p class="missing">[MISSING IMAGE] {t.inboxAlt}</p>}
+        </div>
+        <div class="handset" data-handset>
+          {needs ? <Picture src={needs} alt={t.needsAlt} formats={['avif', 'webp']} fallbackFormat="png" widths={[240, 390, 560, 780]} sizes="(min-width: 900px) 260px, 50vw" loading="lazy" decoding="async" /> : <p class="missing">[MISSING IMAGE] {t.needsAlt}</p>}
+        </div>
+      </div>
+      <figcaption>{t.screens}</figcaption>
+    </figure>
+  </div>
+</section>

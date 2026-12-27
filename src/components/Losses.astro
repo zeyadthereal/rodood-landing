@@ -1,0 +1,18 @@
+---
+import { copy, type Lang } from '../copy';
+import Kettlebell from './Kettlebell.astro';
+import Mark from './Mark.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+---
+<section class="section losses" data-losses>
+  <div class="inner">
+    <h2><span>{t.losses[0]}</span> <span>{t.losses[1]}</span></h2>
+    <div class="scale" aria-hidden="true">
+      <Kettlebell mood="both" />
+      <div class="beam" data-beam><span class="pan pan-client">{t.client}</span><span class="pan pan-day">{t.day}</span></div>
+      <span class="arrival" data-arrival><Mark color="#0B0D0C" /></span>
+    </div>
+    <p class="lead">{t.lossesText}</p>
+  </div>
+</section>

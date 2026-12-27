@@ -1,0 +1,21 @@
+---
+import { copy, type Lang } from '../copy';
+import { bookUrl } from '../lib/site';
+import Rich from './Rich.astro';
+import Stage from './Stage.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+---
+<section class="hero" data-hero>
+  <div class="inner">
+    <div class="hero-text">
+      <h1>{t.h1[0]} <em>{t.h1[1]}</em></h1>
+      <p class="lead"><Rich text={t.hero} /></p>
+      <div class="buttons">
+        <a class="cta" href={bookUrl(lang)}><Rich text={t.book} /></a>
+        <a class="ghost" href="#try" data-glide>{t.tryLink}</a>
+      </div>
+    </div>
+  </div>
+  <div class="stage-box"><Stage lang={lang} scene="hero" /></div>
+</section>

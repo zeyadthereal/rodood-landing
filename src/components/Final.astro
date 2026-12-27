@@ -1,0 +1,17 @@
+---
+import { copy, type Lang } from '../copy';
+import { bookUrl } from '../lib/site';
+import Rich from './Rich.astro';
+import Stage from './Stage.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+---
+<section class="section final" data-final>
+  <div class="inner">
+    <div class="final-text">
+      <h2>{t.end[0]} <em>{t.end[1]}</em></h2>
+      <a class="cta" href={bookUrl(lang)}><Rich text={t.book} /></a>
+    </div>
+  </div>
+  <div class="stage-box"><Stage lang={lang} scene="final" /></div>
+</section>

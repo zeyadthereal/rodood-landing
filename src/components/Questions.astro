@@ -1,0 +1,19 @@
+---
+import { copy, type Lang } from '../copy';
+import Rich from './Rich.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+---
+<section class="section questions">
+  <div class="inner">
+    <h2>{t.questionsTitle}</h2>
+    <div>
+      {t.questions.map(([q, a], i) => (
+        <details open={i === 0} data-question>
+          <summary><h3><Rich text={q} /></h3><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4v20M4 14h20" stroke="#0B0D0C" stroke-width="4" stroke-linecap="round" /></svg></summary>
+          <p><Rich text={a} /></p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

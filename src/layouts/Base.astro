@@ -1,0 +1,60 @@
+---
+import '../styles/fonts.css';
+import '../styles/site.css';
+import arabicBold from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url';
+import arabicMedium from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2?url';
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import { copy, type Lang } from '../copy';
+import { isPreview, path, url } from '../lib/site';
+interface Props { lang: Lang; page?: string; title: string; description: string; motion?: boolean }
+const { lang, page = '', title, description, motion = false } = Astro.props;
+const t = copy[lang];
+const preload = lang === 'ar' ? [arabicBold, arabicMedium, manrope] : [manrope];
+---
+<!doctype html>
+<html lang={lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0B0D0C" />
+    {preload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    {motion && (
+      <script is:inline>
+        (function (r) {
+          var off = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          try { off = off || localStorage.getItem('rodood-motion') === 'off'; } catch (e) {}
+          r.classList.add('js');
+          if (!off) r.classList.add('moving');
+          setTimeout(function () { if (!r.dataset.ready) r.classList.remove('js', 'moving'); }, 6000);
+        })(document.documentElement);
+      </script>
+    )}
+    <link rel="canonical" href={url(path(lang, page))} />
+    <link rel="alternate" hreflang="ar" href={url(path('ar', page))} />
+    <link rel="alternate" hreflang="en" href={url(path('en', page))} />
+    <link rel="alternate" hreflang="x-default" href={url(path('ar', page))} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="rodood.ai" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(path(lang, page))} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_EG'} />
+    <meta property="og:image" content={url(`/share-${lang}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.h1.join(' ')} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <slot />
+  </body>
+</html>

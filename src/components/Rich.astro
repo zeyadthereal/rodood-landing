@@ -1,0 +1,6 @@
+---
+/** Prints a line of copy and isolates Latin words, numbers and rodood.ai so nothing flips inside Arabic. */
+interface Props { text: string }
+const parts = Astro.props.text.split(/(rodood\.ai|InstaPay|Vodafone Cash|Meta|AI|\d[\d,]*)/);
+---
+{parts.map((part, i) => (i % 2 ? <bdi dir="ltr" translate={part === 'rodood.ai' ? 'no' : undefined}>{part}</bdi> : part))}

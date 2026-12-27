@@ -1,0 +1,23 @@
+---
+import { copy, type Lang } from '../copy';
+import { legal, type LegalPage } from '../legal';
+import { path } from '../lib/site';
+import Base from '../layouts/Base.astro';
+import TopBar from './TopBar.astro';
+import Footer from './Footer.astro';
+const { lang, page } = Astro.props as { lang: Lang; page: LegalPage };
+const t = copy[lang];
+const { title, body } = legal[page][lang];
+---
+<Base lang={lang} page={page} title={`${title} | rodood.ai`} description={`${title}, rodood.ai`}>
+  <TopBar lang={lang} page={page} />
+  <main id="main" class="legal">
+    <div class="inner">
+      {legal[page].draft && <p class="draft">{t.draft}</p>}
+      <h1>{title}</h1>
+      {body.map((p) => <p class="lead">{p}</p>)}
+      <p><a class="cta" href={path(lang)}>{t.home}</a></p>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</Base>

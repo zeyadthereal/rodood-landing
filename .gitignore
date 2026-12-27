@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-preview/
+.astro/
+.DS_Store
+test-results/
+.wrangler/
+.env*

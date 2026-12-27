@@ -1,0 +1,36 @@
+---
+import { copy, type Lang } from '../copy';
+import { bookUrl } from '../lib/site';
+import Base from '../layouts/Base.astro';
+import TopBar from './TopBar.astro';
+import Hero from './Hero.astro';
+import Losses from './Losses.astro';
+import TryIt from './TryIt.astro';
+import Steps from './Steps.astro';
+import Limits from './Limits.astro';
+import Control from './Control.astro';
+import FirstCoaches from './FirstCoaches.astro';
+import Questions from './Questions.astro';
+import Final from './Final.astro';
+import Footer from './Footer.astro';
+import Rich from './Rich.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+---
+<Base lang={lang} title={t.title} description={t.description} motion>
+  <TopBar lang={lang} motion />
+  <main id="main">
+    <Hero lang={lang} />
+    <Losses lang={lang} />
+    <TryIt lang={lang} />
+    <Steps lang={lang} />
+    <Limits lang={lang} />
+    <Control lang={lang} />
+    <FirstCoaches lang={lang} />
+    <Questions lang={lang} />
+    <Final lang={lang} />
+  </main>
+  <Footer lang={lang} />
+  <section class="sticky-book" aria-label={t.bookShort}><a class="cta" href={bookUrl(lang)}><Rich text={t.book} /></a></section>
+  <script>import '../motion/index';</script>
+</Base>

@@ -1,0 +1,31 @@
+{
+  "name": "rodood-landing",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+    "astro": "^7.5.3",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "dev": "PREVIEW=1 astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "build:preview": "PREVIEW=1 astro build",
+    "preview": "PREVIEW=1 astro preview",
+    "test": "node tests/check.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
